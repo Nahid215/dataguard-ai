@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataGuard AI | Data quality console</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">DG</span><div>DataGuard <span>AI</span><small>Data quality console</small></div></div><a class="docs" href="/docs">API documentation ↗</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow">DATA QUALITY MONITORING</p><h1>Understand your data.</h1><p>Identify integrity issues and unusual patterns before they reach downstream systems.</p></div><button id="sampleButton" class="secondary">Load sample dataset</button></section>
+<section class="upload panel"><div><h2>Analyze a dataset</h2><p>Upload a UTF-8 CSV, up to 10 MiB and 50,000 rows.</p><a href="/api/sample.csv">Download sample CSV</a></div><form id="uploadForm"><label for="file">CSV dataset</label><input type="file" id="file" accept=".csv,text/csv" required><label for="sensitivity">Anomaly sensitivity <strong id="sensitivityValue">3%</strong></label><input type="range" id="sensitivity" min="1" max="20" value="3"><details><summary>Optional validation rules (JSON)</summary><textarea id="rules" placeholder='{"columns":{"amount":{"required":true,"type":"number","min":0}}}' rows="4"></textarea></details><button id="analyzeButton" type="submit">Analyze CSV</button></form></section>
+<p class="status" id="status" role="status">Loading demonstration data…</p>
+<section id="report" hidden>
+<div class="sectionhead"><div><h2 id="datasetName">Sample dataset</h2><p id="datasetDescription"></p></div><button id="downloadButton" class="secondary">Download JSON report</button></div>
+<div class="metrics">
+<article class="metric panel"><span>Quality score</span><div class="metricValue"><strong id="qualityScore">—</strong><small>/ 100</small></div><div class="track"><div id="scoreBar"></div></div><span class="note">Heuristic integrity score</span></article>
+<article class="metric panel"><span>Rows with quality issues</span><strong id="affectedRows">—</strong><span id="affectedRate" class="note"></span></article>
+<article class="metric panel"><span>Missing cells</span><strong id="missingCells">—</strong><span id="missingRate" class="note"></span></article>
+<article class="metric panel"><span>Rule violations</span><strong id="invalidCells">—</strong><span class="note">Invalid cells, deduplicated</span></article>
+<article class="metric panel"><span>Duplicate records</span><strong id="duplicates">—</strong><span class="note">After first occurrence</span></article>
+<article class="metric panel"><span>ML anomaly flags</span><strong id="anomalies">—</strong><span class="note">Review candidates</span></article>
+</div>
+<div class="split"><section class="panel"><h2>Issues by category</h2><p>Counts may overlap across categories.</p><div id="issueChart" class="chart"></div></section><section class="panel"><h2>Analysis summary</h2><dl id="summary"></dl><p class="callout">Anomaly signals indicate unusual patterns, not confirmed errors. Review them before taking action.</p></section></div>
+<section class="panel"><div class="sectionhead"><div><h2>Column profile</h2><p>Inspect completeness, uniqueness and configured validation results.</p></div><input id="columnFilter" type="search" placeholder="Search columns" aria-label="Search columns"></div><div class="tableWrap"><table><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Distinct</th><th>Invalid</th><th>Mean</th></tr></thead><tbody id="columnBody"></tbody></table></div></section>
+<div class="split bottom"><section class="panel"><h2>Validation findings</h2><p>Counts are measured per finding.</p><div class="tableWrap"><table><thead><tr><th>Severity</th><th>Finding</th><th>Count</th></tr></thead><tbody id="issueBody"></tbody></table></div></section><section class="panel"><h2>Anomaly review queue</h2><p>Top candidates by Isolation Forest score. Row numbers are zero-based.</p><div class="tableWrap"><table><thead><tr><th>Row</th><th>Score</th><th>Largest deviations</th></tr></thead><tbody id="anomalyBody"></tbody></table></div></section></div>
+<section class="panel"><h2>Flagged quality rows</h2><p>First 100 affected records. Complete details are in the downloaded report.</p><div class="tableWrap"><table><thead><tr><th>Row</th><th>Reasons</th></tr></thead><tbody id="flaggedBody"></tbody></table></div></section>
+</section>
+<footer>DataGuard AI v0.1.0 · Local-first processing · No external analytics or tracking</footer>
+</main>
+</body></html>

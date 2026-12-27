@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this prototype in research, cite the version you used."
+type: software
+title: "DataGuard AI: Tabular Data Quality and Anomaly Monitoring"
+version: 0.1.0
+authors:
+  - name: "DataGuard AI contributors"
+license: MIT

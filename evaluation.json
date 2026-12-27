@@ -1,0 +1,71 @@
+{
+  "dataset": "synthetic transactions (seed 42)",
+  "rows": 603,
+  "quality_score": 99.62,
+  "metrics": {
+    "missing_cells": 7,
+    "missing_rate": 0.002322,
+    "duplicates": 3,
+    "duplicate_rate": 0.004975,
+    "invalid_cells": 17,
+    "invalid_rate": 0.005638,
+    "quality_issue_rows": 16,
+    "anomalies": 19,
+    "missing_schema_columns": 0
+  },
+  "known_quality_defects": 16,
+  "known_quality_detected": 16,
+  "quality_precision": 1.0,
+  "quality_recall": 1.0,
+  "injected_plausible_anomaly_rows": [
+    80,
+    81,
+    82
+  ],
+  "injected_anomaly_rows_flagged": [
+    80,
+    81,
+    82
+  ],
+  "anomaly_flag_count": 19,
+  "runtime_seconds": 0.157,
+  "drift_diagnostics": {
+    "baseline_rows": 600,
+    "current_rows": 603,
+    "columns": [
+      {
+        "column": "transaction_id",
+        "psi": null,
+        "status": "insufficient numeric variation",
+        "missing_rate_change": 0.0
+      },
+      {
+        "column": "amount",
+        "psi": 0.000859,
+        "status": "low",
+        "missing_rate_change": 0.0083
+      },
+      {
+        "column": "processing_ms",
+        "psi": 0.000587,
+        "status": "low",
+        "missing_rate_change": 0.0
+      },
+      {
+        "column": "quantity",
+        "psi": 0.00031,
+        "status": "low",
+        "missing_rate_change": 0.0
+      },
+      {
+        "column": "region",
+        "psi": null,
+        "status": "insufficient numeric variation",
+        "missing_rate_change": 0.0
+      }
+    ],
+    "added_columns": [],
+    "removed_columns": []
+  },
+  "limitations": "Synthetic fixture, not representative of real-world accuracy. Other anomaly flags are unlabelled; anomaly precision is not estimated."
+}

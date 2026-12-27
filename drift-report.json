@@ -1,0 +1,38 @@
+{
+  "baseline_rows": 600,
+  "current_rows": 603,
+  "columns": [
+    {
+      "column": "transaction_id",
+      "psi": null,
+      "status": "insufficient numeric variation",
+      "missing_rate_change": 0.0
+    },
+    {
+      "column": "amount",
+      "psi": 0.000859,
+      "status": "low",
+      "missing_rate_change": 0.0083
+    },
+    {
+      "column": "processing_ms",
+      "psi": 0.000587,
+      "status": "low",
+      "missing_rate_change": 0.0
+    },
+    {
+      "column": "quantity",
+      "psi": 0.00031,
+      "status": "low",
+      "missing_rate_change": 0.0
+    },
+    {
+      "column": "region",
+      "psi": null,
+      "status": "insufficient numeric variation",
+      "missing_rate_change": 0.0033
+    }
+  ],
+  "added_columns": [],
+  "removed_columns": []
+}

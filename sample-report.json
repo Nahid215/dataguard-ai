@@ -1,0 +1,623 @@
+{
+  "version": "0.1.0",
+  "rows": 603,
+  "column_count": 5,
+  "quality_score": 99.62,
+  "metrics": {
+    "missing_cells": 7,
+    "missing_rate": 0.002322,
+    "duplicates": 3,
+    "duplicate_rate": 0.004975,
+    "invalid_cells": 17,
+    "invalid_rate": 0.005638,
+    "quality_issue_rows": 16,
+    "anomalies": 19,
+    "missing_schema_columns": 0
+  },
+  "columns": [
+    {
+      "name": "transaction_id",
+      "dtype": "object",
+      "missing": 0,
+      "missing_rate": 0.0,
+      "unique": 600,
+      "invalid": 3,
+      "mean": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "name": "amount",
+      "dtype": "float64",
+      "missing": 5,
+      "missing_rate": 0.0083,
+      "unique": 587,
+      "invalid": 7,
+      "mean": 138.531438,
+      "min": -20.0,
+      "max": 9000.0
+    },
+    {
+      "name": "processing_ms",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_rate": 0.0,
+      "unique": 505,
+      "invalid": 2,
+      "mean": 259.476285,
+      "min": -5.0,
+      "max": 6000.0
+    },
+    {
+      "name": "quantity",
+      "dtype": "float64",
+      "missing": 0,
+      "missing_rate": 0.0,
+      "unique": 13,
+      "invalid": 2,
+      "mean": 6.045605,
+      "min": 0.0,
+      "max": 11.0
+    },
+    {
+      "name": "region",
+      "dtype": "object",
+      "missing": 2,
+      "missing_rate": 0.0033,
+      "unique": 5,
+      "invalid": 3,
+      "mean": null,
+      "min": null,
+      "max": null
+    }
+  ],
+  "issues": [
+    {
+      "type": "unique",
+      "severity": "high",
+      "column": "transaction_id",
+      "count": 3,
+      "description": "Repeated value in a unique column."
+    },
+    {
+      "type": "missing",
+      "severity": "high",
+      "column": "amount",
+      "count": 5,
+      "description": "Missing or blank values."
+    },
+    {
+      "type": "required",
+      "severity": "high",
+      "column": "amount",
+      "count": 5,
+      "description": "Required value is missing."
+    },
+    {
+      "type": "range",
+      "severity": "high",
+      "column": "amount",
+      "count": 2,
+      "description": "Value falls outside configured numeric bounds."
+    },
+    {
+      "type": "range",
+      "severity": "high",
+      "column": "processing_ms",
+      "count": 2,
+      "description": "Value falls outside configured numeric bounds."
+    },
+    {
+      "type": "type",
+      "severity": "high",
+      "column": "quantity",
+      "count": 1,
+      "description": "Expected integer value."
+    },
+    {
+      "type": "range",
+      "severity": "high",
+      "column": "quantity",
+      "count": 1,
+      "description": "Value falls outside configured numeric bounds."
+    },
+    {
+      "type": "missing",
+      "severity": "high",
+      "column": "region",
+      "count": 2,
+      "description": "Missing or blank values."
+    },
+    {
+      "type": "required",
+      "severity": "high",
+      "column": "region",
+      "count": 2,
+      "description": "Required value is missing."
+    },
+    {
+      "type": "allowed",
+      "severity": "high",
+      "column": "region",
+      "count": 1,
+      "description": "Value is not in the allowed set."
+    },
+    {
+      "type": "duplicate",
+      "severity": "medium",
+      "column": null,
+      "count": 3,
+      "description": "Exact duplicate rows after the first occurrence."
+    },
+    {
+      "type": "anomaly",
+      "severity": "review",
+      "column": null,
+      "count": 19,
+      "description": "Unusual numeric patterns; review before treating them as errors."
+    }
+  ],
+  "anomaly_detection": {
+    "status": "completed",
+    "method": "Isolation Forest",
+    "contamination": 0.03,
+    "features": [
+      "amount",
+      "processing_ms",
+      "quantity"
+    ]
+  },
+  "anomalies": [
+    {
+      "row": 82,
+      "score": 0.27259,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 58.412325
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 45.110468
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        }
+      ]
+    },
+    {
+      "row": 81,
+      "score": 0.264405,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 57.224841
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 39.22657
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.674491
+        }
+      ]
+    },
+    {
+      "row": 80,
+      "score": 0.247884,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 46.537487
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 33.342673
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.674491
+        }
+      ]
+    },
+    {
+      "row": 71,
+      "score": 0.184755,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 174.556208
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 0.280246
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.22483
+        }
+      ]
+    },
+    {
+      "row": 72,
+      "score": 0.168277,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 136.786251
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 0.783931
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.674491
+        }
+      ]
+    },
+    {
+      "row": 139,
+      "score": 0.133974,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 7.728891
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 2.412967
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        }
+      ]
+    },
+    {
+      "row": 453,
+      "score": 0.066431,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 4.154424
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 2.600589
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.674491
+        }
+      ]
+    },
+    {
+      "row": 248,
+      "score": 0.06266,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 7.682212
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 0.767114
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.22483
+        }
+      ]
+    },
+    {
+      "row": 479,
+      "score": 0.056825,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 6.182211
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.522354
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.0
+        }
+      ]
+    },
+    {
+      "row": 349,
+      "score": 0.049817,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 3.911571
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 2.433188
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.899321
+        }
+      ]
+    },
+    {
+      "row": 30,
+      "score": 0.041963,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 4.375854
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.709977
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.674491
+        }
+      ]
+    },
+    {
+      "row": 138,
+      "score": 0.033414,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 3.890433
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.743226
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        }
+      ]
+    },
+    {
+      "row": 162,
+      "score": 0.030793,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 4.330156
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 0.778989
+        }
+      ]
+    },
+    {
+      "row": 506,
+      "score": 0.026904,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 5.425934
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.460605
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.449661
+        }
+      ]
+    },
+    {
+      "row": 73,
+      "score": 0.024627,
+      "signals": [
+        {
+          "column": "processing_ms",
+          "robust_deviation": 5.830545
+        },
+        {
+          "column": "amount",
+          "robust_deviation": 0.60408
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.22483
+        }
+      ]
+    },
+    {
+      "row": 226,
+      "score": 0.023885,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 5.830942
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.899321
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 0.021375
+        }
+      ]
+    },
+    {
+      "row": 155,
+      "score": 0.014885,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 3.198487
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.201734
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        }
+      ]
+    },
+    {
+      "row": 312,
+      "score": 0.001835,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 3.131018
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 1.124151
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 0.581867
+        }
+      ]
+    },
+    {
+      "row": 375,
+      "score": 0.000256,
+      "signals": [
+        {
+          "column": "amount",
+          "robust_deviation": 5.058387
+        },
+        {
+          "column": "processing_ms",
+          "robust_deviation": 1.125735
+        },
+        {
+          "column": "quantity",
+          "robust_deviation": 0.22483
+        }
+      ]
+    }
+  ],
+  "flagged_rows": [
+    {
+      "row": 4,
+      "reasons": [
+        "amount: missing",
+        "amount: required"
+      ]
+    },
+    {
+      "row": 15,
+      "reasons": [
+        "amount: missing",
+        "amount: required"
+      ]
+    },
+    {
+      "row": 26,
+      "reasons": [
+        "amount: missing",
+        "amount: required"
+      ]
+    },
+    {
+      "row": 37,
+      "reasons": [
+        "amount: missing",
+        "amount: required"
+      ]
+    },
+    {
+      "row": 48,
+      "reasons": [
+        "region: missing",
+        "region: required"
+      ]
+    },
+    {
+      "row": 59,
+      "reasons": [
+        "region: missing",
+        "region: required"
+      ]
+    },
+    {
+      "row": 70,
+      "reasons": [
+        "amount: range"
+      ]
+    },
+    {
+      "row": 71,
+      "reasons": [
+        "amount: range"
+      ]
+    },
+    {
+      "row": 72,
+      "reasons": [
+        "processing_ms: range"
+      ]
+    },
+    {
+      "row": 73,
+      "reasons": [
+        "processing_ms: range"
+      ]
+    },
+    {
+      "row": 74,
+      "reasons": [
+        "quantity: type"
+      ]
+    },
+    {
+      "row": 75,
+      "reasons": [
+        "quantity: range"
+      ]
+    },
+    {
+      "row": 76,
+      "reasons": [
+        "region: allowed"
+      ]
+    },
+    {
+      "row": 600,
+      "reasons": [
+        "Duplicate row",
+        "transaction_id: unique"
+      ]
+    },
+    {
+      "row": 601,
+      "reasons": [
+        "Duplicate row",
+        "transaction_id: unique"
+      ]
+    },
+    {
+      "row": 602,
+      "reasons": [
+        "Duplicate row",
+        "amount: missing",
+        "amount: required",
+        "transaction_id: unique"
+      ]
+    }
+  ]
+}
